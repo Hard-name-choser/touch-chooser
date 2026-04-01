@@ -4,6 +4,7 @@ import { Animated, StyleSheet } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { LinearGradient } from "expo-linear-gradient";
 
 type TouchId = number;
 
@@ -27,7 +28,7 @@ export default function HomeScreen() {
   const selectedScale = useRef(new Animated.Value(1)).current;
   const selectedProgress = useRef(new Animated.Value(0)).current;
 
-  const circleSize = 80;
+  const circleSize = 110;
   const circleRadius = useMemo(() => circleSize / 2, [circleSize]);
 
   useEffect(() => {
@@ -283,8 +284,9 @@ export default function HomeScreen() {
   };
 
   return (
-    <ThemedView
-      style={styles.container}
+    <LinearGradient
+      colors={['#f8fafc', '#e2e8f0']}
+      style={{ flex: 1 }}
       onTouchStart={(e) => {
         if (isLockedRef.current) return;
         applyTouchUpdateChanged(e.nativeEvent.changedTouches ?? e.nativeEvent.touches);
@@ -308,13 +310,7 @@ export default function HomeScreen() {
         <ThemedText>Supports 2-5 players</ThemedText>
       </ThemedView>
 
-      {countdown !== null && (
-        <ThemedView pointerEvents="none" style={styles.countdownWrap}>
-          <ThemedText type="title" style={styles.countdownText}>
-            {countdown}
-          </ThemedText>
-        </ThemedView>
-      )}
+      
 
       {Object.values(activeTouches).map((t) => (
         <Animated.View
@@ -333,14 +329,14 @@ export default function HomeScreen() {
                 selectedId === t.id
                   ? selectedProgress.interpolate({
                       inputRange: [0, 1],
-                      outputRange: ['rgba(90, 200, 250, 0.35)', 'rgba(52, 199, 89, 0.30)'],
+                      outputRange: ['rgba(51, 85, 60, 0.35)', 'rgba(249, 115, 22, 0.9)'],
                     })
-                  : 'rgba(90, 200, 250, 0.35)',
+                  : 'rgba(51, 65, 85, 0.85)',
               borderColor:
                 selectedId === t.id
                   ? selectedProgress.interpolate({
                       inputRange: [0, 1],
-                      outputRange: ['rgba(90, 200, 250, 0.9)', 'rgba(52, 199, 89, 1)'],
+                      outputRange: ['rgba(0,0,0, 0.2)', '#ea580c',]
                     })
                   : 'rgba(90, 200, 250, 0.9)',
             },
@@ -348,12 +344,14 @@ export default function HomeScreen() {
           pointerEvents="none"
         />
       ))}
-    </ThemedView>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1 },
+  container: { flex: 1,
+    backgroundColor: '#f8fafc',
+     },
   hud: {
     paddingHorizontal: 16,
     paddingTop: 12,
@@ -362,23 +360,14 @@ const styles = StyleSheet.create({
   },
   circle: {
     position: 'absolute',
-    backgroundColor: 'rgba(90, 200, 250, 0.35)',
     borderWidth: 2,
-    borderColor: 'rgba(90, 200, 250, 0.9)',
+    borderColor: 'rgba(0, 0, 0, 0.1)',
   },
   selectedCircle: {
     borderWidth: 3,
+    borderColor: '#ea580c',
+    backgroundColor: '#f97316',
+    transform: [{ scale: 1.3 }],
   },
-  countdownWrap: {
-    position: 'absolute',
-    top: 16,
-    right: 16,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    borderRadius: 14,
-    backgroundColor: 'rgba(0,0,0,0.25)',
-  },
-  countdownText: {
-    fontVariant: ['tabular-nums'],
-  },
+  
 });
